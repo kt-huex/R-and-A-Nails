@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>R & A Nails — Roxy Square, East Coast</title>
+<link href="https://fonts.googleapis.com/css2?family=Gilda+Display&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --blush:    #F5EDE8;
+  --blush-d:  #EDD9D0;
+  --rose:     #C4826A;
+  --rose-d:   #A3614C;
+  --rose-l:   #F0C4B4;
+  --ink:      #2A1F1A;
+  --ink-m:    #7A5F54;
+  --white:    #FDFAF8;
+  --line:     rgba(196,130,106,0.2);
+}
+
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Jost', sans-serif;
+  background: var(--white);
+  color: var(--ink);
+  font-size: 16px;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* NAV */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 1.2rem 6%;
+  background: rgba(253,250,248,0.95);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+}
+.nav-logo {
+  font-family: 'Gilda Display', serif;
+  font-size: 1.2rem;
+  color: var(--ink);
+  text-decoration: none;
+  letter-spacing: 0.02em;
+}
+.nav-links { display: flex; gap: 2rem; list-style: none; align-items: center; }
+.nav-links a {
+  font-size: 0.78rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-m);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--rose); }
+.nav-book {
+  padding: 0.5rem 1.3rem;
+  background: var(--rose);
+  color: white !important;
+  border-radius: 2px;
+}
+.nav-book:hover { background: var(--rose-d) !important; }
+
+/* HERO */
+.hero {
+  min-height: 100vh;
+  padding-top: 68px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+.hero-left {
+  background: var(--blush);
+  padding: 8% 7% 8% 10%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+/* Decorative circle */
+.hero-left::before {
+  content: '';
+  position: absolute;
+  width: 500px; height: 500px;
+  border-radius: 50%;
+  border: 1px solid var(--rose-l);
+  top: -150px; right: -200px;
+  opacity: 0.5;
+}
+.hero-left::after {
+  content: '';
+  position: absolute;
+  width: 300px; height: 300px;
+  border-radius: 50%;
+  border: 1px solid var(--rose-l);
+  bottom: -80px; left: -100px;
+  opacity: 0.4;
+}
+
+.hero-tag {
+  display: inline-flex; align-items: center; gap: 0.6rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--rose);
+  margin-bottom: 2rem;
+  opacity: 0; animation: up 0.8s 0.1s ease forwards;
+}
+.hero-tag::before { content: ''; width: 28px; height: 1px; background: var(--rose); }
+
+.hero-title {
+  font-family: 'Gilda Display', serif;
+  font-size: clamp(2.6rem, 4.5vw, 4.2rem);
+  line-height: 1.1;
+  color: var(--ink);
+  margin-bottom: 1.5rem;
+  opacity: 0; animation: up 0.8s 0.25s ease forwards;
+}
+.hero-title em {
+  font-style: italic;
+  color: var(--rose);
+}
+
+.hero-desc {
+  font-size: 0.95rem;
+  color: var(--ink-m);
+  font-weight: 300;
+  line-height: 1.85;
+  max-width: 380px;
+  margin-bottom: 2.5rem;
+  opacity: 0; animation: up 0.8s 0.4s ease forwards;
+}
+
+.hero-ctas {
+  display: flex; gap: 1rem; align-items: center;
+  opacity: 0; animation: up 0.8s 0.55s ease forwards;
+}
+.btn-rose {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  padding: 0.85rem 2rem;
+  background: var(--rose);
+  color: white;
+  font-family: 'Jost', sans-serif;
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border-radius: 2px;
+  transition: all 0.2s;
+}
+.btn-rose:hover { background: var(--rose-d); transform: translateY(-2px); }
+.btn-text {
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-m);
+  text-decoration: none;
+  transition: color 0.2s;
+  display: flex; align-items: center; gap: 0.4rem;
+}
+.btn-text:hover { color: var(--rose); }
+.btn-text::after { content: '→'; }
+
+.hero-rating {
+  margin-top: 3rem;
+  display: flex; align-items: center; gap: 1rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--line);
+  opacity: 0; animation: up 0.8s 0.7s ease forwards;
+}
+.rating-stars { color: var(--rose); font-size: 0.9rem; letter-spacing: 2px; }
+.rating-copy { font-size: 0.82rem; color: var(--ink-m); }
+.rating-copy strong { color: var(--ink); }
+
+/* Hero right — floating review cards */
+.hero-right {
+  background: var(--white);
+  padding: 8% 8% 8% 6%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1.2rem;
+  position: relative;
+}
+.hero-right::before {
+  content: 'R&A';
+  position: absolute;
+  font-family: 'Gilda Display', serif;
+  font-size: 20vw;
+  color: var(--blush-d);
+  opacity: 0.3;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  line-height: 1;
+}
+
+.float-card {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 1.4rem 1.6rem;
+  box-shadow: 0 2px 16px rgba(196,130,106,0.08);
+  opacity: 0; animation: up 0.8s ease forwards;
+  position: relative;
+  z-index: 1;
+}
+.float-card:nth-child(1) { animation-delay: 0.5s; margin-left: 2rem; }
+.float-card:nth-child(2) { animation-delay: 0.7s; }
+.float-card:nth-child(3) { animation-delay: 0.9s; margin-left: 2rem; }
+.card-stars { color: var(--rose); font-size: 0.8rem; margin-bottom: 0.5rem; }
+.card-text { font-size: 0.86rem; color: var(--ink-m); font-style: italic; line-height: 1.65; margin-bottom: 0.6rem; font-weight: 300; }
+.card-name { font-size: 0.75rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink); }
+
+@keyframes up {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* SERVICES */
+.services {
+  padding: 6rem 10%;
+  background: var(--ink);
+}
+.sec-label {
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--rose);
+  margin-bottom: 0.8rem;
+  display: flex; align-items: center; gap: 0.8rem;
+}
+.sec-label::before { content: '✦'; font-size: 0.55rem; }
+.sec-title {
+  font-family: 'Gilda Display', serif;
+  font-size: clamp(1.8rem, 3vw, 2.8rem);
+  color: var(--blush);
+  margin-bottom: 3.5rem;
+  line-height: 1.2;
+}
+.sec-title em { font-style: italic; color: var(--rose); }
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: rgba(196,130,106,0.15);
+}
+.svc {
+  background: var(--ink);
+  padding: 2rem;
+  transition: background 0.3s;
+  cursor: default;
+}
+.svc:hover { background: rgba(196,130,106,0.06); }
+.svc-num { font-size: 0.75rem; color: var(--rose); letter-spacing: 0.12em; margin-bottom: 0.8rem; opacity: 0.8; }
+.svc-name {
+  font-family: 'Gilda Display', serif;
+  font-size: 1.4rem;
+  color: var(--blush);
+  margin-bottom: 0.6rem;
+}
+.svc-desc { font-size: 0.95rem; color: rgba(237,217,208,0.55); line-height: 1.7; font-weight: 300; }
+
+/* ABOUT ALICE */
+.about {
+  padding: 6rem 10%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6rem;
+  align-items: center;
+}
+.about-stats {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  background: var(--line);
+}
+.stat-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.5rem 2rem;
+  background: var(--blush);
+}
+.stat-row:first-child { background: var(--rose); }
+.stat-row:first-child .snum,
+.stat-row:first-child .slabel { color: white; }
+.snum {
+  font-family: 'Gilda Display', serif;
+  font-size: 2.6rem;
+  color: var(--rose);
+  line-height: 1;
+}
+.slabel { font-size: 0.82rem; color: var(--ink-m); text-align: right; max-width: 140px; }
+
+.about-content .sec-label { color: var(--rose); }
+.about-content .sec-title { color: var(--ink); margin-bottom: 1.5rem; }
+.about-text { font-size: 0.95rem; color: var(--ink-m); line-height: 1.9; font-weight: 300; margin-bottom: 1rem; }
+.about-points { list-style: none; margin-top: 1.5rem; display: flex; flex-direction: column; gap: 0.7rem; }
+.about-points li {
+  font-size: 0.88rem; color: var(--ink-m);
+  display: flex; align-items: flex-start; gap: 0.7rem;
+}
+.about-points li::before { content: '✦'; color: var(--rose); font-size: 0.55rem; margin-top: 5px; flex-shrink: 0; }
+
+/* REVIEWS */
+.reviews {
+  padding: 5rem 10%;
+  background: var(--blush);
+}
+.reviews-head {
+  display: flex; justify-content: space-between; align-items: flex-end;
+  margin-bottom: 3rem;
+}
+.reviews-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.2rem;
+}
+.rev-card {
+  background: var(--white);
+  border-radius: 12px;
+  padding: 1.8rem;
+  transition: box-shadow 0.2s, transform 0.2s;
+}
+.rev-card:hover { box-shadow: 0 8px 32px rgba(196,130,106,0.12); transform: translateY(-3px); }
+.rev-q {
+  font-family: 'Gilda Display', serif;
+  font-size: 2.2rem;
+  color: var(--rose-l);
+  line-height: 1;
+  margin-bottom: 0.3rem;
+}
+.rev-text { font-size: 0.88rem; color: var(--ink-m); font-style: italic; line-height: 1.75; margin-bottom: 1.2rem; font-weight: 300; }
+.rev-footer { display: flex; justify-content: space-between; align-items: center; padding-top: 0.8rem; border-top: 1px solid var(--line); }
+.rev-name { font-size: 0.75rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink); }
+.rev-stars { color: var(--rose); font-size: 0.75rem; }
+
+/* INFO */
+.info { padding: 5rem 10%; display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; }
+.info-title {
+  font-family: 'Gilda Display', serif;
+  font-size: 1.4rem;
+  color: var(--ink);
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 1.5rem;
+}
+.hours-list { list-style: none; display: flex; flex-direction: column; }
+.hours-list li {
+  display: flex; justify-content: space-between;
+  font-size: 0.88rem;
+  padding: 0.6rem 0;
+  border-bottom: 1px solid var(--blush-d);
+  color: var(--ink-m);
+}
+.hours-list li span:first-child { color: var(--ink); font-weight: 500; }
+.hours-note {
+  margin-top: 1rem;
+  padding: 0.75rem 1rem;
+  background: var(--blush);
+  border-left: 3px solid var(--rose);
+  font-size: 0.82rem;
+  color: var(--ink-m);
+}
+
+.addr-block {
+  background: var(--blush);
+  border-radius: 8px;
+  padding: 1.4rem;
+  margin-bottom: 1.5rem;
+  font-size: 0.88rem;
+  color: var(--ink-m);
+  line-height: 1.8;
+}
+.addr-block strong { display: block; color: var(--ink); font-weight: 500; margin-bottom: 0.3rem; }
+.contact-btns { display: flex; flex-direction: column; gap: 0.75rem; }
+.cbtn {
+  display: flex; align-items: center; gap: 0.75rem;
+  padding: 0.85rem 1.2rem;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  text-decoration: none;
+  font-family: 'Jost', sans-serif;
+  transition: all 0.2s;
+}
+.cbtn-wa { background: #25D366; color: white; }
+.cbtn-wa:hover { background: #1EBD5A; }
+.cbtn-tel { background: var(--ink); color: var(--blush); }
+.cbtn-tel:hover { background: #3A2820; }
+
+/* CTA */
+.cta {
+  background: var(--rose);
+  padding: 5rem 10%;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.cta::before {
+  content: '';
+  position: absolute;
+  width: 600px; height: 600px;
+  border-radius: 50%;
+  border: 1px solid rgba(255,255,255,0.15);
+  top: -200px; left: -150px;
+}
+.cta::after {
+  content: '';
+  position: absolute;
+  width: 400px; height: 400px;
+  border-radius: 50%;
+  border: 1px solid rgba(255,255,255,0.1);
+  bottom: -150px; right: -100px;
+}
+.cta-label { font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255,255,255,0.65); margin-bottom: 1rem; position: relative; z-index: 1; }
+.cta-title { font-family: 'Gilda Display', serif; font-size: clamp(2rem, 3.5vw, 3rem); color: white; margin-bottom: 1rem; line-height: 1.2; position: relative; z-index: 1; }
+.cta-sub { font-size: 0.95rem; color: rgba(255,255,255,0.75); margin-bottom: 2.5rem; font-weight: 300; position: relative; z-index: 1; }
+.cta-btns { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; position: relative; z-index: 1; }
+.btn-white {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  padding: 0.9rem 2.2rem;
+  background: white;
+  color: var(--rose);
+  font-size: 0.82rem; font-weight: 500;
+  letter-spacing: 0.08em; text-transform: uppercase;
+  text-decoration: none; border-radius: 4px;
+  transition: all 0.2s;
+}
+.btn-white:hover { background: var(--blush); transform: translateY(-2px); }
+.btn-outline-w {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  padding: 0.9rem 2.2rem;
+  border: 1.5px solid rgba(255,255,255,0.5);
+  color: white;
+  font-size: 0.82rem; font-weight: 500;
+  letter-spacing: 0.08em; text-transform: uppercase;
+  text-decoration: none; border-radius: 4px;
+  transition: all 0.2s;
+}
+.btn-outline-w:hover { background: rgba(255,255,255,0.1); }
+
+/* FOOTER */
+footer {
+  background: var(--ink);
+  padding: 2rem 10%;
+  display: flex; justify-content: space-between; align-items: center;
+  font-size: 0.78rem;
+  color: rgba(237,217,208,0.35);
+}
+.footer-logo { font-family: 'Gilda Display', serif; font-size: 0.95rem; color: rgba(237,217,208,0.65); }
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .nav-links { display: none; }
+  .hero { grid-template-columns: 1fr; }
+  .hero-left { padding: 10% 7%; }
+  .hero-right { padding: 5% 7% 10%; }
+  .hero-right::before { display: none; }
+  .float-card:nth-child(1), .float-card:nth-child(3) { margin-left: 0; }
+  .services-grid { grid-template-columns: 1fr; }
+  .about { grid-template-columns: 1fr; gap: 3rem; }
+  .reviews-grid { grid-template-columns: 1fr; }
+  .reviews-head { flex-direction: column; align-items: flex-start; gap: 0.5rem; }
+  .info { grid-template-columns: 1fr; gap: 3rem; }
+  footer { flex-direction: column; gap: 0.5rem; text-align: center; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">R & A Nails</a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#visit">Visit Us</a></li>
+    <li><a href="https://wa.me/6586138798" target="_blank" class="nav-book">Book Now</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-tag">Nail Salon · Roxy Square, East Coast</div>
+    <h1 class="hero-title">
+      Nails done with<br><em>care and detail.</em>
+    </h1>
+    <p class="hero-desc">
+      A warm, no-fuss nail salon run by Alice and her team at Roxy Square. Known for meticulous work, honest advice, and a relaxed experience — no hard selling, ever.
+    </p>
+    <div class="hero-ctas">
+      <a href="https://wa.me/6586138798?text=Hi%2C%20I'd%20like%20to%20book%20a%20nail%20appointment." target="_blank" class="btn-rose">💬 &nbsp;WhatsApp to Book</a>
+      <a href="#services" class="btn-text">View Services</a>
+    </div>
+    <div class="hero-rating">
+      <span class="rating-stars">★★★★★</span>
+      <span class="rating-copy"><strong>4.9 stars</strong> · 635 Google reviews</span>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="float-card">
+      <div class="card-stars">★★★★★</div>
+      <p class="card-text">"All 3 staff helped with my nails today. Very detailed, ensured cuticles are cut nicely. They are not rushed and take time to ensure quality service."</p>
+      <span class="card-name">— Hui Ting</span>
+    </div>
+    <div class="float-card">
+      <div class="card-stars">★★★★★</div>
+      <p class="card-text">"Alice and her colleague are meticulous in their treatment. She even added a special spring design for me — will come back for more treatments!"</p>
+      <span class="card-name">— N Wang</span>
+    </div>
+    <div class="float-card">
+      <div class="card-stars">★★★★★</div>
+      <p class="card-text">"Extremely professional with great service. Alice was very detailed and meticulous. The place is very clean and they really care about the customer experience."</p>
+      <span class="card-name">— Adela Foo</span>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="sec-label">What we offer</div>
+  <h2 class="sec-title">From classic to <em>creative.</em></h2>
+  <div class="services-grid">
+    <div class="svc">
+      <div class="svc-num">01</div>
+      <div class="svc-name">Gel Manicure</div>
+      <p class="svc-desc">Long-lasting gel polish with careful cuticle prep and shaping. Your choice of colour.</p>
+    </div>
+    <div class="svc">
+      <div class="svc-num">02</div>
+      <div class="svc-name">Classic Manicure</div>
+      <p class="svc-desc">Clean shaping, cuticle care, and regular polish — quick and neat.</p>
+    </div>
+    <div class="svc">
+      <div class="svc-num">03</div>
+      <div class="svc-name">Pedicure</div>
+      <p class="svc-desc">Full foot care including dead skin removal, nail shaping, and polish.</p>
+    </div>
+    <div class="svc">
+      <div class="svc-num">04</div>
+      <div class="svc-name">Nail Art</div>
+      <p class="svc-desc">Custom designs — seasonal, minimal, or creative. Just show us what you have in mind.</p>
+    </div>
+    <div class="svc">
+      <div class="svc-num">05</div>
+      <div class="svc-name">Ingrown Toenail Treatment</div>
+      <p class="svc-desc">Careful, gentle removal for ingrown nails. Handled with experience and care.</p>
+    </div>
+    <div class="svc">
+      <div class="svc-num">06</div>
+      <div class="svc-name">Express Mani & Pedi</div>
+      <p class="svc-desc">Short on time? A clean, efficient session that still gets the details right.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about">
+  <div class="about-stats">
+    <div class="stat-row">
+      <div class="snum">4.9★</div>
+      <div class="slabel">Average Google rating</div>
+    </div>
+    <div class="stat-row">
+      <div class="snum">635</div>
+      <div class="slabel">Five-star Google reviews</div>
+    </div>
+    <div class="stat-row">
+      <div class="snum">3</div>
+      <div class="slabel">Dedicated nail technicians</div>
+    </div>
+    <div class="stat-row">
+      <div class="snum">0</div>
+      <div class="slabel">Hard selling — ever</div>
+    </div>
+  </div>
+  <div class="about-content">
+    <div class="sec-label">About R & A Nails</div>
+    <h2 class="sec-title" style="color:var(--ink)">Run by Alice,<br><em>loved by customers.</em></h2>
+    <p class="about-text">
+      R & A Nails is a small, well-loved nail salon at Roxy Square on East Coast Road, run by Alice and her dedicated team. With over 600 five-star reviews, they've built a loyal following through genuine care and consistently excellent work.
+    </p>
+    <ul class="about-points">
+      <li>Meticulous attention to cuticles, shaping, and finish</li>
+      <li>Friendly team that doesn't rush or hard-sell</li>
+      <li>Clean, comfortable space at Roxy Square #02-26</li>
+      <li>WhatsApp or walk-in — bookings kept simple</li>
+      <li>Nail art available — seasonal designs and custom requests welcome</li>
+    </ul>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews" id="reviews">
+  <div class="reviews-head">
+    <div>
+      <div class="sec-label">Customer reviews</div>
+      <h2 class="sec-title" style="color:var(--ink); margin-bottom:0;">What people <em>are saying.</em></h2>
+    </div>
+    <div style="text-align:right">
+      <div style="font-family:'Gilda Display',serif; font-size:2.8rem; color:var(--rose);">4.9 ★</div>
+      <div style="font-size:0.75rem; color:var(--ink-m); text-transform:uppercase; letter-spacing:0.08em;">635 Google Reviews</div>
+    </div>
+  </div>
+  <div class="reviews-grid">
+    <div class="rev-card">
+      <div class="rev-q">"</div>
+      <p class="rev-text">My nails always look flawless and the service is super relaxing. Alice and her team make you feel completely comfortable — no pressure, no rush, just really lovely nails every time.</p>
+      <div class="rev-footer">
+        <span class="rev-name">Google Reviewer</span>
+        <span class="rev-stars">★★★★★</span>
+      </div>
+    </div>
+    <div class="rev-card">
+      <div class="rev-q">"</div>
+      <p class="rev-text">Alice was very detailed and meticulous with my nails. The place is very clean and you can tell they really care about giving the customer the best experience. Would recommend to friends and family!</p>
+      <div class="rev-footer">
+        <span class="rev-name">Adela F.</span>
+        <span class="rev-stars">★★★★★</span>
+      </div>
+    </div>
+    <div class="rev-card">
+      <div class="rev-q">"</div>
+      <p class="rev-text">Had a wonderful experience — Alice and her colleague are so meticulous. She even added a special seasonal design and the results were beautiful. Competitive pricing and great service. Highly recommend!</p>
+      <div class="rev-footer">
+        <span class="rev-name">N Wang</span>
+        <span class="rev-stars">★★★★★</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INFO -->
+<section class="info" id="visit">
+  <div>
+    <h3 class="info-title">Opening Hours</h3>
+    <ul class="hours-list">
+      <li><span>Monday</span><span>10:00 am – 7:00 pm</span></li>
+      <li><span>Tuesday</span><span>10:00 am – 7:00 pm</span></li>
+      <li><span>Wednesday</span><span>10:00 am – 7:00 pm</span></li>
+      <li><span>Thursday</span><span>10:00 am – 7:00 pm</span></li>
+      <li><span>Friday</span><span>10:00 am – 7:00 pm</span></li>
+      <li><span>Saturday</span><span>10:00 am – 7:00 pm</span></li>
+      <li><span>Sunday</span><span>10:00 am – 7:00 pm</span></li>
+    </ul>
+    <div class="hours-note">📍 Open daily — walk-ins welcome, WhatsApp ahead to secure your slot.</div>
+  </div>
+  <div>
+    <h3 class="info-title">Find Us</h3>
+    <div class="addr-block">
+      <strong>R & A Nails</strong>
+      50 East Coast Road, #02-26<br>
+      Roxy Square 1, Singapore 428769<br><br>
+      📍 Floor 2, Roxy Square · Near Parkway Parade
+    </div>
+    <div class="contact-btns">
+      <a href="https://wa.me/6586138798?text=Hi%2C%20I'd%20like%20to%20book%20a%20nail%20appointment." target="_blank" class="cbtn cbtn-wa">
+        💬 &nbsp; WhatsApp to Book
+      </a>
+      <a href="tel:+6586138798" class="cbtn cbtn-tel">
+        📞 &nbsp; Call: 8613 8798
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta">
+  <div class="cta-label">✦ Ready for beautiful nails?</div>
+  <h2 class="cta-title">Book your appointment<br>with Alice today</h2>
+  <p class="cta-sub">Drop us a WhatsApp or walk in — we're open every day at Roxy Square.</p>
+  <div class="cta-btns">
+    <a href="https://wa.me/6586138798?text=Hi%2C%20I'd%20like%20to%20book%20a%20nail%20appointment." target="_blank" class="btn-white">
+      💬 &nbsp; WhatsApp Us
+    </a>
+    <a href="https://maps.google.com/?q=R+and+A+Nails+Roxy+Square+Singapore" target="_blank" class="btn-outline-w">
+      📍 &nbsp; Get Directions
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span class="footer-logo">R & A Nails</span>
+  <span>50 East Coast Rd #02-26, Roxy Square 1 · Singapore 428769</span>
+  <span>Open Daily · 10 am – 7 pm · 8613 8798</span>
+</footer>
+
+</body>
+</html>
